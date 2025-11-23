@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow State</title>
+    <link rel="stylesheet" href="popup.css">
+    <style>
+        .tab-nav {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 8px;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab-btn:hover {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            color: white;
+            border-bottom-color: #6366f1;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        body {
+            width: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .container {
+            max-width: 100%;
+        }
+
+        .analytics-grid {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        #activity-pie-chart {
+            display: block;
+            margin: 0 auto 16px;
+        }
+
+        .toggle-group {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            background: transparent;
+            border: 1px solid #334155;
+            color: #94a3b8;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: #334155;
+            color: white;
+            border: none;
+        }
+
+        .tab-mgmt-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        #all-sites-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <img src="icons/icon48.png" alt="Logo" class="logo">
+                <h1>Flow State</h1>
+            </div>
+            <div class="status-pill" id="status-pill">
+                <span class="status-dot"></span>
+                <span id="status-text">Idle</span>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="flow">🎯 Flow</button>
+            <button class="tab-btn" data-tab="analytics">📊 Analytics</button>
+            <button class="tab-btn" data-tab="tabs">🗂️ Tabs</button>
+        </div>
+
+        <!-- Tab 1: Flow Control -->
+        <div class="tab-content active" id="tab-flow">
+            <div class="timer-section">
+                <div id="timer" class="timer">00:00</div>
+                <div id="level-badge" class="level-badge hidden">Level 1</div>
+            </div>
+
+            <div class="controls">
+                <div id="start-buttons" class="grid-buttons">
+                    <button class="btn btn-gentle" data-level="1">
+                        <span class="btn-title">Gentle</span>
+                        <span class="btn-desc">Notify only</span>
+                    </button>
+                    <button class="btn btn-serious" data-level="2">
+                        <span class="btn-title">Serious</span>
+                        <span class="btn-desc">Block distractions</span>
+                    </button>
+                </div>
+                <button id="stop-btn" class="btn btn-stop hidden">End Session</button>
+            </div>
+
+            <div class="section glass-panel">
+                <div class="section-header">
+                    <h3>Top Sites</h3>
+                    <span class="hint">Tag to train</span>
+                </div>
+                <ul id="distraction-list" class="list">
+                    <li class="empty-state">Browse to see data...</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab 2: Analytics -->
+        <div class="tab-content" id="tab-analytics">
+            <div class="toggle-group">
+                <button id="view-today" class="toggle-btn active">Today</button>
+                <button id="view-all" class="toggle-btn">All Time</button>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-time">0m</div>
+                    <div class="stat-label">Total Time</div>
+                </div>
+            </div>
+
+            <canvas id="activity-pie-chart" width="200" height="200"></canvas>
+
+            <div class="section glass-panel">
+                <div class="section-header">
+                    <h3>All Sites</h3>
+                </div>
+                <ul id="all-sites-list" class="list"></ul>
+                <button id="show-all-sites-btn" class="btn"
+                    style="width:100%; margin-top:8px; display:none; font-size:0.8rem; padding:8px;">Show All</button>
+            </div>
+        </div>
+
+        <!-- Tab 3: Tab Management -->
+        <div class="tab-content" id="tab-tabs">
+            <div class="tab-mgmt-btns">
+                <button id="group-tabs-btn" class="btn">Group Tabs by Type</button>
+                <button id="freeze-tabs-btn" class="btn">Freeze Background Tabs</button>
+            </div>
+            <p id="tab-status" style="text-align:center; color:#94a3b8; font-size:0.9rem; margin-top:8px;"></p>
+
+            <div class="section glass-panel" style="margin-top: 16px;">
+                <div class="section-header">
+                    <h3>Recent Sessions</h3>
+                </div>
+                <ul id="session-list" class="list">
+                    <li class="empty-state">No sessions yet...</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>

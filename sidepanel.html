@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow Companion</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+
+<body>
+    <h1>Flow Companion</h1>
+
+    <!-- Current Session Card -->
+    <div class="card session-card">
+        <div class="card-header">
+            <h2>Current Session</h2>
+            <span id="session-status" class="badge">Idle</span>
+        </div>
+        <div class="session-stats">
+            <div class="stat">
+                <span class="label">Time</span>
+                <span id="session-time" class="value">00:00</span>
+            </div>
+            <div class="stat">
+                <span class="label">Level</span>
+                <span id="session-level" class="value">-</span>
+            </div>
+            <div class="stat">
+                <span class="label">Blocked</span>
+                <span id="session-blocked" class="value">0</span>
+            </div>
+        </div>
+        <div class="active-domain">
+            <span class="label">Active:</span>
+            <span id="active-domain-text">None</span>
+        </div>
+    </div>
+
+    <!-- Tab Management -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Tab Management</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-direction:column;">
+            <button id="group-tabs-btn" class="btn" style="padding:8px; font-size:0.9rem;">Group Tabs by Type</button>
+            <button id="freeze-tabs-btn" class="btn" style="padding:8px; font-size:0.9rem;">Freeze Background
+                Tabs</button>
+            <p id="tab-status" style="text-align:center; color:#94a3b8; font-size:0.8rem; margin-top:4px;"></p>
+        </div>
+    </div>
+
+    <!-- Today Summary -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Today's Focus</h2>
+        </div>
+        <div class="summary-stats">
+            <div class="big-stat">
+                <span id="total-focus-time">0</span>
+                <span class="unit">min</span>
+            </div>
+            <p id="focus-message" class="message">Ready to start?</p>
+        </div>
+    </div>
+
+    <!-- Activity Breakdown (Pie Chart & Heatlist) -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Activity Breakdown</h2>
+            <div class="toggle-group" style="display:flex; gap:4px;">
+                <button id="view-today" class="toggle-btn active"
+                    style="flex:1; padding:4px; font-size:0.8rem; cursor:pointer; background:#334155; border:none; color:white; border-radius:4px;">Today</button>
+                <button id="view-all" class="toggle-btn"
+                    style="flex:1; padding:4px; font-size:0.8rem; cursor:pointer; background:transparent; border:1px solid #334155; color:#94a3b8; border-radius:4px;">All
+                    Time</button>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: center; margin-bottom: 16px; margin-top: 16px;">
+            <canvas id="activity-pie-chart" width="200" height="200"></canvas>
+        </div>
+        <div class="heatlist">
+            <div class="heatlist-col">
+                <h3>Work</h3>
+                <ul id="work-list" class="mini-list"></ul>
+            </div>
+            <div class="heatlist-col">
+                <h3>Distraction</h3>
+                <ul id="distraction-list" class="mini-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Sites Management -->
+    <div class="card">
+        <div class="card-header">
+            <h2>All Sites</h2>
+        </div>
+        <ul id="all-sites-list" class="list" style="max-height: 300px; overflow-y: auto;">
+            <!-- Injected by JS -->
+        </ul>
+        <button id="show-all-sites-btn" class="btn"
+            style="width:100%; margin-top:8px; display:none; font-size: 0.8rem; padding: 8px;">Show All</button>
+    </div>
+
+    <!-- Recent Sessions -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Recent Sessions</h2>
+        </div>
+        <ul id="session-list" class="history-list">
+            <!-- Injected by JS -->
+        </ul>
+    </div>
+
+    <!-- Recent Notes -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Recent Notes</h2>
+        </div>
+        <ul id="notes-list" class="notes-list">
+            <!-- Injected by JS -->
+        </ul>
+    </div>
+
+    <script src="sidepanel.js"></script>
+</body>
+
+</html>
